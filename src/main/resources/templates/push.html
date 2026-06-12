@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>ルールの追加</title>
+</head>
+<body>
+  <h1>サッカーのルール - 新規追加</h1>
+  
+  <form th:action="@{/create}" method="post">
+    <div style="margin-bottom: 15px;">
+      <label for="title">タイトル:</label><br>
+      <input type="text" name="title" id="title" required style="width:100%; max-width:400px;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label for="hon">本文:</label><br>
+      <textarea name="hon" id="hon" rows="10" required style="width:100%; max-width:400px;"></textarea>
+    </div>
+    
+    <button type="submit">保存</button>
+  </form>
+
+  <header>
+    <a href="/home"><button>ホーム</button></a>
+    <a href="/push"><button>投稿</button></a>
+  </header>
+</body>
+</html>

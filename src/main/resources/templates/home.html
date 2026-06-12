@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>サッカーのルール基礎的</title>
+  <style>
+    .menu-box {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+    }
+    .menu-box a {
+      text-decoration: none;
+      color: #333;
+      display: block;
+    }
+    .menu-detail {
+      font-size: 0.85em; /* 文字の大きさを小さめに */
+      color: #666;       /* 文字色を少し薄いグレーに */
+      margin-top: 5px;   /* タイトルとの間に少し隙間をあける */
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>サッカーのルール</h1>
+
+  <div th:each="blog : ${blogs}" class="menu-box">
+    <a th:href="@{/detail/{id}(id=${blog.id})}">
+      <h2 th:text="${blog.name}">ルールの説明</h2>
+      
+      <p class="menu-detail">
+        「<span th:text="${blog.name}"></span>」の詳しい解説を見る
+      </p>
+    </a>
+  </div>
+
+  <header>
+    <a href="/home"><button>ホーム</button></a>
+    <a href="/push"><button>投稿</button></a>
+    <button class="pro">プロフィール</button>
+  </header>
+</body>
+</html>
